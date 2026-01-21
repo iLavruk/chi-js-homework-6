@@ -1,0 +1,50 @@
+body {
+    font-family: sans-serif;
+    padding: 20px;
+}
+
+.wrapper {
+    border: 2px solid #222;
+    padding: 16px;
+    max-width: 520px;
+}
+
+.content {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.counters-row {
+    display: flex;
+    gap: 12px;
+}
+
+.counter {
+    flex: 1;
+    border: 1px solid #999;
+    padding: 12px;
+}
+
+.value {
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.buttons {
+    display: flex;
+    gap: 8px;
+}
+
+.logo-wrapper {
+    margin-bottom: 16px;
+}
+
+.logo-image {
+    width: 150px;
+    height: auto;
+    max-width: 100%;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
