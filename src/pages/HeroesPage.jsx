@@ -1,12 +1,15 @@
 import { useState, useEffect } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
-import { Paper, Typography, CircularProgress, Box } from '@mui/material';
+import { Paper, Typography, CircularProgress, Box, Alert } from '@mui/material';
 import { fetchHeroes } from '../api/rickAndMortyApi';
 import { HeroesTable, HeroDetailsDrawer } from '../components';
+
+const PAGE_SIZE = 20;
 
 export default function HeroesPage() {
   const [heroesRows, setHeroesRows] = useState([]);
   const [isHeroesLoading, setIsHeroesLoading] = useState(true);
+  const [error, setError] = useState(null);
   const [page, setPage] = useState(0);
   const [totalCount, setTotalCount] = useState(0);
 
@@ -18,6 +21,7 @@ export default function HeroesPage() {
 
     async function loadHeroes() {
       try {
+        setError(null);
         setIsHeroesLoading(true);
 
         const apiPage = page + 1;
@@ -39,6 +43,7 @@ export default function HeroesPage() {
       } catch (error) {
         if (error.name !== 'AbortError') {
           console.error('Error fetching heroes:', error);
+          setError(error?.message || 'Failed to load heroes.');
         }
       } finally {
         setIsHeroesLoading(false);
@@ -66,18 +71,28 @@ export default function HeroesPage() {
       >
         Heroes
       </Typography>
-      
+
+      {error && (
+        <Alert
+          severity='error'
+          sx={{ mb: 2 }}
+        >
+          {error}
+        </Alert>
+      )}
+
       {isHeroesLoading && (
         <Box sx={{ display: 'flex', justifyContent: 'center', mb: 1 }}>
           <CircularProgress size={22} />
         </Box>
       )}
-      
+
       <HeroesTable
         rows={heroesRows}
         loading={isHeroesLoading}
         onRowClick={handleHeroRowClick}
         page={page}
+        pageSize={PAGE_SIZE}
         totalCount={totalCount}
         onPageChange={handlePaginationModelChange}
       />

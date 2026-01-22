@@ -9,7 +9,9 @@ export default function HomePage() {
       >
         Home
       </Typography>
-      <Typography>Перейди в Heroes, щоб побачити таблицю.</Typography>
+      <Typography>
+        Welcome to Heroes. Use the menu to browse characters and open details.
+      </Typography>
     </Paper>
   );
 }

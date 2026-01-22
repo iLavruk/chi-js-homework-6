@@ -16,7 +16,7 @@ export default function AppLayout() {
         sx={{ zIndex: (t) => t.zIndex.drawer + 1 }}
       >
         <Toolbar>
-          <Typography variant='h6'>React Context Heroes ({mode})</Typography>
+          <Typography variant='h6'>React Context Heroes</Typography>
           <Box sx={{ flexGrow: 1 }} />
 
           <FormControlLabel

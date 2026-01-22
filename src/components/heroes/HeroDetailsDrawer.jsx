@@ -7,12 +7,14 @@ import {
   Divider,
   Toolbar,
   CircularProgress,
+  Alert,
 } from '@mui/material';
 import { fetchHeroById } from '../../api/rickAndMortyApi';
 
 export default function HeroDetailsDrawer({ heroId, isOpen, onClose }) {
   const [hero, setHero] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState(null);
 
   useEffect(() => {
     if (!heroId) return;
@@ -21,13 +23,16 @@ export default function HeroDetailsDrawer({ heroId, isOpen, onClose }) {
 
     async function loadHero() {
       try {
+        setError(null);
+        setHero(null);
         setIsLoading(true);
 
         const data = await fetchHeroById(heroId, controller.signal);
         setHero(data);
       } catch (error) {
         if (error.name !== 'AbortError') {
-          console.error('Error fetching heroe:', error);
+          console.error('Error fetching hero:', error);
+          setError(error?.message || 'Failed to load hero.');
         }
       } finally {
         setIsLoading(false);
@@ -51,6 +56,15 @@ export default function HeroDetailsDrawer({ heroId, isOpen, onClose }) {
       <Typography variant='h6'>Hero</Typography>
       <Divider sx={{ my: 2 }} />
 
+      {error && (
+        <Alert
+          severity='error'
+          sx={{ mb: 2 }}
+        >
+          {error}
+        </Alert>
+      )}
+
       {isLoading && (
         <Box sx={{ display: 'flex', justifyContent: 'center', mt: 4 }}>
           <CircularProgress />
@@ -62,6 +76,7 @@ export default function HeroDetailsDrawer({ heroId, isOpen, onClose }) {
           <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
             <Avatar
               src={hero.image}
+              alt={hero.name}
               sx={{ width: 72, height: 72 }}
             />
             <Box>
@@ -70,7 +85,7 @@ export default function HeroDetailsDrawer({ heroId, isOpen, onClose }) {
                 variant='body2'
                 sx={{ opacity: 0.8 }}
               >
-                {hero.status} • {hero.species}
+                {hero.status} - {hero.species}
               </Typography>
             </Box>
           </Box>
@@ -78,13 +93,31 @@ export default function HeroDetailsDrawer({ heroId, isOpen, onClose }) {
           <Divider />
 
           <Typography variant='body2'>
-            <b>Gender:</b> {hero.gender}
+            <Typography
+              component='span'
+              sx={{ fontWeight: 600 }}
+            >
+              Gender:
+            </Typography>{' '}
+            {hero.gender}
           </Typography>
           <Typography variant='body2'>
-            <b>Origin:</b> {hero.origin?.name}
+            <Typography
+              component='span'
+              sx={{ fontWeight: 600 }}
+            >
+              Origin:
+            </Typography>{' '}
+            {hero.origin?.name}
           </Typography>
           <Typography variant='body2'>
-            <b>Location:</b> {hero.location?.name}
+            <Typography
+              component='span'
+              sx={{ fontWeight: 600 }}
+            >
+              Location:
+            </Typography>{' '}
+            {hero.location?.name}
           </Typography>
         </Box>
       )}
