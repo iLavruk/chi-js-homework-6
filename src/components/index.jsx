@@ -1,5 +1,5 @@
-import Counter from './Counter';
-import Logo from './Logo';
-import Wrapper from './Wrapper';
+export { default as AppLayout } from './layout/AppLayout';
+export { default as SideNavigation } from './layout/SideNavigation';
 
-export { Counter, Logo, Wrapper };
+export { default as HeroesTable } from './heroes/HeroesTable';
+export { default as HeroDetailsDrawer } from './heroes/HeroDetailsDrawer';

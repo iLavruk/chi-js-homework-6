@@ -1,7 +1,7 @@
 {
-  "name": "chi-js-homework-5",
+  "name": "chi-js-homework-6",
   "version": "1.0.0",
-  "description": "React + Webpack Homework 5",
+  "description": "React Context Router Homework 6",
   "main": "index.js",
   "type": "module",
   "scripts": {
@@ -9,8 +9,14 @@
     "build": "webpack --config webpack.config.cjs --mode production"
   },
   "dependencies": {
+    "@emotion/react": "^11.14.0",
+    "@emotion/styled": "^11.14.1",
+    "@mui/icons-material": "^7.3.7",
+    "@mui/material": "^7.3.7",
+    "@mui/x-data-grid": "^8.25.0",
     "react": "^19.2.3",
-    "react-dom": "^19.2.3"
+    "react-dom": "^19.2.3",
+    "react-router-dom": "^7.12.0"
   },
   "devDependencies": {
     "@babel/core": "^7.28.6",

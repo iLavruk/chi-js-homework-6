@@ -12,6 +12,7 @@ module.exports = (_, arg) => {
             path: path.resolve(__dirname, "dist"),
             filename: isProduction ? "bundle.[contenthash].js" : "bundle.js",
             clean: true,
+            publicPath: "/",
         },
         resolve: {
             extensions: [".js", ".jsx"],
@@ -31,6 +32,7 @@ module.exports = (_, arg) => {
             port: 3000,
             open: true,
             hot: true,
+            historyApiFallback: true,
         },
         module: {
             rules: [
