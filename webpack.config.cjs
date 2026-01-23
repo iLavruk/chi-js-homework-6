@@ -33,6 +33,13 @@ module.exports = (_, arg) => {
             open: true,
             hot: true,
             historyApiFallback: true,
+            proxy: [
+                {
+                    context: '/api',
+                    target: 'https://rickandmortyapi.com',
+                    changeOrigin: true,
+                },
+            ],
         },
         module: {
             rules: [

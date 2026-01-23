@@ -1,7 +1,7 @@
-const BASE_URL = 'https://rickandmortyapi.com/api';
+const BASE_URL = '/api/character';
 
 export async function fetchHeroes(page, signal) {
-  const res = await fetch(`${BASE_URL}/character?page=${page}`, { signal });
+  const res = await fetch(`${BASE_URL}?page=${page}`, { signal });
 
   if (!res.ok) {
     throw new Error('Failed to load heroes.');
@@ -16,7 +16,7 @@ export async function fetchHeroes(page, signal) {
 }
 
 export async function fetchHeroById(id, signal) {
-  const res = await fetch(`${BASE_URL}/character/${id}`, { signal });
+  const res = await fetch(`${BASE_URL}/${id}`, { signal });
 
   if (!res.ok) {
     throw new Error('Failed to load hero.');
