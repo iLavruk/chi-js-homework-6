@@ -7,10 +7,17 @@ import { HomePage, HeroesPage, AboutPage, NotFoundPage } from './pages';
 import { AppLayout } from './components';
 
 const App = () => {
-  const [mode, setMode] = useState('light');
+  const [mode, setMode] = useState(() => {
+    const saved = localStorage.getItem('theme-mode');
+    return saved === 'dark' || saved === 'light' ? saved : 'light';
+  });
 
   const toggleMode = useCallback(() => {
-    setMode((prev) => (prev === 'light' ? 'dark' : 'light'));
+    setMode((prev) => {
+      const nextMode = prev === 'light' ? 'dark' : 'light';
+      localStorage.setItem('theme-mode', nextMode);
+      return nextMode;
+    });
   }, []);
 
   const muiTheme = useMemo(
