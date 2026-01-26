@@ -3,7 +3,7 @@ import { useMemo, useState, useCallback } from 'react';
 import { ThemeProvider, createTheme, CssBaseline } from '@mui/material';
 
 import { ThemeModeContext } from './context/ThemeModeContext';
-import { HomePage, HeroesPage, AboutPage } from './pages';
+import { HomePage, HeroesPage, AboutPage, NotFoundPage } from './pages';
 import { AppLayout } from './components';
 
 const App = () => {
@@ -132,6 +132,10 @@ const App = () => {
             <Route
               path='/about'
               element={<AboutPage />}
+            />
+            <Route
+              path='*'
+              element={<NotFoundPage />}
             />
           </Route>
         </Routes>
