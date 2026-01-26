@@ -8,12 +8,15 @@ import { SideNavigation } from '../index';
 export default function AppLayout() {
   const { mode, toggleMode } = useThemeMode();
   const isDark = mode === 'dark';
+  const drawerWidth = 240;
 
   return (
     <Box sx={{ display: 'flex' }}>
       <AppBar
         position='fixed'
-        sx={{ zIndex: (t) => t.zIndex.drawer + 1 }}
+        sx={{
+          zIndex: (t) => t.zIndex.drawer + 1,
+        }}
       >
         <Toolbar>
           <Typography variant='h6'>React Context Heroes</Typography>
@@ -32,11 +35,15 @@ export default function AppLayout() {
         </Toolbar>
       </AppBar>
 
-      <SideNavigation />
+      <SideNavigation drawerWidth={drawerWidth} />
 
       <Box
         component='main'
-        sx={{ flexGrow: 1, p: 2, minWidth: 0 }}
+        sx={{
+          flexGrow: 1,
+          p: 2,
+          minWidth: 0,
+        }}
       >
         <Toolbar />
         <Outlet />

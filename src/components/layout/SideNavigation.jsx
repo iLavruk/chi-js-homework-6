@@ -11,7 +11,7 @@ import PeopleIcon from '@mui/icons-material/People';
 import InfoIcon from '@mui/icons-material/Info';
 import { NavLink } from 'react-router-dom';
 
-export default function SideNavigation({ drawerWidth = 240 }) {
+export default function SideNavigation({ drawerWidth }) {
   return (
     <Drawer
       variant='permanent'
